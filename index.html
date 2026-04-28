@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YASSEN STORE - متجر شحن الألعاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050d1a;
+    --bg2: #0a1628;
+    --card: #0d1f38;
+    --card2: #0f2240;
+    --accent: #00cfff;
+    --accent2: #0084ff;
+    --gold: #ffd700;
+    --orange: #ff6b00;
+    --text: #e8f4ff;
+    --muted: #7aa3cc;
+    --border: rgba(0,207,255,0.15);
+    --glow: 0 0 30px rgba(0,207,255,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(5,13,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); letter-spacing: 3px; text-shadow: var(--glow); }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; transition: color .3s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-tg {
+    background: var(--accent2); color: #fff; border: none; padding: 8px 18px;
+    border-radius: 30px; font-family: 'Cairo', sans-serif; font-weight: 700;
+    font-size: .85rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-tg:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,132,255,.4); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0,132,255,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,207,255,0.08) 0%, transparent 50%),
+                var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(0,207,255,0.07)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    background: rgba(0,207,255,0.1); border: 1px solid var(--border);
+    padding: 6px 18px; border-radius: 30px; font-size: .8rem; color: var(--accent);
+    font-weight: 700; letter-spacing: 1px; margin-bottom: 20px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 900; line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-sub {
+    font-size: clamp(.85rem, 2vw, 1rem); color: var(--muted); margin-bottom: 8px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-games {
+    font-size: .85rem; color: #5a85aa; margin-bottom: 36px;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff; padding: 14px 30px; border-radius: 14px; font-family: 'Cairo', sans-serif;
+    font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,132,255,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,207,255,.5); }
+  .btn-outline {
+    background: transparent; color: var(--accent); padding: 14px 30px; border-radius: 14px;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1rem;
+    border: 1.5px solid var(--border); cursor: pointer; transition: border-color .3s, color .3s;
+  }
+  .btn-outline:hover { border-color: var(--accent); }
+
+  .stats-row {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    margin-top: 60px;
+    animation: fadeUp .7s .5s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 900; color: var(--accent); }
+  .stat-label { font-size: .8rem; color: var(--muted); }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-section {
+    background: linear-gradient(135deg, rgba(255,107,0,.08), rgba(255,107,0,.03));
+    border: 1px solid rgba(255,107,0,.2); border-radius: 20px;
+    margin: 0 auto 60px; max-width: 500px; padding: 28px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .countdown-section::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(255,107,0,.15), transparent);
+    border-radius: 50%;
+  }
+  .promo-badge {
+    background: var(--orange); color: #fff; padding: 4px 14px;
+    border-radius: 20px; font-size: .8rem; font-weight: 700; display: inline-block; margin-bottom: 12px;
+  }
+  .countdown-section h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
+  .countdown-section p { font-size: .85rem; color: var(--muted); margin-bottom: 20px; }
+  .countdown { display: flex; gap: 12px; justify-content: center; }
+  .cd-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 20px; min-width: 70px;
+  }
+  .cd-num { font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .cd-label { font-size: .7rem; color: var(--muted); margin-top: 4px; }
+
+  /* ===== SECTION TITLE ===== */
+  .section { padding: 60px 20px; max-width: 900px; margin: 0 auto; }
+  .section-title {
+    text-align: center; font-size: 1.7rem; font-weight: 900; margin-bottom: 8px;
+  }
+  .section-sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 40px; }
+  .accent-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px; margin: 10px auto 40px;
+  }
+
+  /* ===== GAMES GRID ===== */
+  .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .game-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    overflow: hidden; cursor: pointer; transition: transform .3s, box-shadow .3s, border-color .3s;
+    position: relative;
+  }
+  .game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,207,255,.15);
+    border-color: rgba(0,207,255,.4);
+  }
+  .game-card-banner {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative;
+  }
+  .badge-multi {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--accent); color: var(--bg); padding: 3px 10px;
+    border-radius: 20px; font-size: .72rem; font-weight: 700;
+  }
+  .badge-hot {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--orange); color: #fff; padding: 3px 10px;
+    border-radius: 20px; font-size: .72rem; font-weight: 700;
+  }
+  .game-card-body { padding: 16px; }
+  .game-name { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+  .game-desc { font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+  .game-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag {
+    border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px;
+    font-size: .72rem; color: var(--accent); background: rgba(0,207,255,.06);
+  }
+  .btn-buy {
+    width: 100%; background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff; border: none; padding: 12px; border-radius: 12px;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .95rem;
+    cursor: pointer; transition: opacity .2s, transform .2s;
+  }
+  .btn-buy:hover { opacity: .9; transform: scale(.99); }
+
+  /* ===== BG COLORS PER GAME ===== */
+  .bg-pubg { background: linear-gradient(135deg, #1a1200, #2a1f00); }
+  .bg-genshin { background: linear-gradient(135deg, #0d1a2a, #1a2640); }
+  .bg-freefire { background: linear-gradient(135deg, #1a0a00, #2a1200); }
+  .bg-cod { background: linear-gradient(135deg, #0d1a0a, #1a2a10); }
+  .bg-clash { background: linear-gradient(135deg, #1a0d1a, #240f2a); }
+  .bg-fortnite { background: linear-gradient(135deg, #0a0f1a, #10182a); }
+
+  /* ===== FEATURES ===== */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .feature-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 28px 20px; text-align: center; transition: transform .3s, border-color .3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(0,207,255,.4); }
+  .feature-icon { font-size: 2.4rem; margin-bottom: 14px; }
+  .feature-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .feature-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ===== REVIEWS ===== */
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .review-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+  }
+  .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 10px; }
+  .review-text { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .review-author { font-size: .85rem; font-weight: 700; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.85); backdrop-filter: blur(10px);
+    z-index: 200; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 24px;
+    padding: 40px 32px; max-width: 380px; width: 90%; text-align: center;
+    transform: translateY(20px); transition: transform .3s;
+  }
+  .modal-overlay.active .modal { transform: translateY(0); }
+  .modal-icon { font-size: 3rem; margin-bottom: 16px; }
+  .modal h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+  .modal .modal-game { color: var(--accent); font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
+  .modal p { font-size: .88rem; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+  .modal-btns { display: flex; flex-direction: column; gap: 10px; }
+  .btn-tg {
+    background: linear-gradient(135deg, #0084ff, #00cfff);
+    color: #fff; border: none; padding: 14px; border-radius: 14px;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .2s;
+  }
+  .btn-tg:hover { transform: scale(1.02); }
+  .btn-back {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    padding: 12px; border-radius: 14px; font-family: 'Cairo', sans-serif;
+    font-weight: 600; font-size: .95rem; cursor: pointer; transition: border-color .3s;
+  }
+  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 40px 24px; text-align: center;
+  }
+  .footer-logo { font-size: 2rem; font-weight: 900; color: var(--accent); letter-spacing: 3px; margin-bottom: 12px; }
+  .footer-desc { color: var(--muted); font-size: .85rem; margin-bottom: 24px; }
+  .footer-tg {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff; border: none; padding: 12px 30px; border-radius: 30px;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .95rem;
+    cursor: pointer; margin-bottom: 24px; transition: transform .2s;
+  }
+  .footer-tg:hover { transform: scale(1.04); }
+  .footer-copy { font-size: .75rem; color: #3a5a7a; }
+
+  /* ===== TG FLOAT ===== */
+  .tg-float {
+    position: fixed; bottom: 24px; left: 24px; z-index: 99;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; cursor: pointer; box-shadow: 0 8px 30px rgba(0,132,255,.5);
+    animation: pulse 2s infinite; border: none;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(0,132,255,.5); }
+    50% { box-shadow: 0 8px 40px rgba(0,207,255,.7); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2rem; }
+    .stats-row { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">YASSEN</div>
+  <div class="nav-links">
+    <a href="#games">الألعاب</a>
+    <a href="#features">مميزاتنا</a>
+    <a href="#reviews">آراء العملاء</a>
+  </div>
+  <button class="nav-tg" onclick="openTelegram()">
+    ✈️ تليجرام
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎮 متجر شحن الألعاب #1</div>
+  <h1>شحن فوري<br>بأفضل الأسعار</h1>
+  <p class="hero-sub">اشحن حسابك في دقائق معدودة بأسعار لا مثيل لها</p>
+  <p class="hero-games">PUBG · Free Fire · Genshin Impact · Clash of Clans · Fortnite · وغيرها الكثير</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">🎮 تصفح الألعاب</button>
+    <button class="btn-outline" onclick="openTelegram()">✈️ تواصل معنا</button>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">عميل راضٍ</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">خدمة مستمرة</div></div>
+    <div class="stat"><div class="stat-num">⚡</div><div class="stat-label">تسليم فوري</div></div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div style="padding: 0 20px;">
+  <div class="countdown-section" style="max-width:500px; margin: 0 auto 60px;">
+    <div class="promo-badge">🔥 عرض محدود</div>
+    <h3>خصومات حصرية على الشحن!</h3>
+    <p>تواصل معنا الآن على تليجرام واحصل على أفضل عرض بكميات كبيرة</p>
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-h">23</div><div class="cd-label">ساعة</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">59</div><div class="cd-label">دقيقة</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">52</div><div class="cd-label">ثانية</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES -->
+<section class="section" id="games">
+  <h2 class="section-title">🎮 الألعاب المتاحة</h2>
+  <p class="section-sub">نشحن جميع الألعاب الشهيرة في مكان واحد</p>
+  <div class="accent-line"></div>
+  <div class="games-grid">
+
+    <div class="game-card" onclick="openModal('PUBG Mobile')">
+      <div class="game-card-banner bg-pubg">
+        <div class="badge-hot">🔥 الأكثر طلباً</div>
+        🪖
+      </div>
+      <div class="game-card-body">
+        <div class="game-name">PUBG Mobile</div>
+        <div class="game-desc">UC - بابجي موبايل</div>
+        <div class="game-tags">
+          <span class="tag">UC مباشر</span>
+          <span class="tag">رويال باس</span>
+          <span class="tag">ثمين</span>
+        </div>
+        <button class="btn-buy">🔥 اشحن الآن 💳</button>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openModal('Genshin Impact')">
+      <div class="game-card-banner bg-genshin">
+        <div class="badge-multi">MULTI</div>
+        ✨
+      </div>
+      <div class="game-card-body">
+        <div class="game-name">Genshin Impact</div>
+        <div class="game-desc">جنشن - Primogems وكريستال</div>
+        <div class="game-tags">
+          <span class="tag">Welkin</span>
+          <span class="tag">Genesis</span>
+          <span class="tag">Primogems</span>
+        </div>
+        <button class="btn-buy">🔥 اشحن الآن 💳</button>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openModal('Free Fire')">
+      <div class="game-card-banner bg-freefire">
+        <div class="badge-hot">🔥 رائج</div>
+        💎
+      </div>
+      <div class="game-card-body">
+        <div class="game-name">Free Fire</div>
+        <div class="game-desc">جواهر - فري فاير</div>
+        <div class="game-tags">
+          <span class="tag">جواهر</span>
+          <span class="tag">باس الموسم</span>
+          <span class="tag">عروض</span>
+        </div>
+        <button class="btn-buy">🔥 اشحن الآن 💳</button>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openModal('Clash of Clans')">
+      <div class="game-card-banner bg-clash">
+        <div class="badge-multi">MULTI</div>
+        ⚔️
+      </div>
+      <div class="game-card-body">
+        <div class="game-name">Clash of Clans</div>
+        <div class="game-desc">جواهر كلاش أوف كلانس</div>
+        <div class="game-tags">
+          <span class="tag">جواهر</span>
+          <span class="tag">باس الذهب</span>
+          <span class="tag">الحضارة</span>
+        </div>
+        <button class="btn-buy">🔥 اشحن الآن 💳</button>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openModal('Fortnite')">
+      <div class="game-card-banner bg-fortnite">
+        <div class="badge-hot">🔥 جديد</div>
+        🌀
+      </div>
+      <div class="game-card-body">
+        <div class="game-name">Fortnite</div>
+        <div class="game-desc">V-Bucks - فورت نايت</div>
+        <div class="game-tags">
+          <span class="tag">V-Bucks</span>
+          <span class="tag">Battle Pass</span>
+          <span class="tag">Skin</span>
+        </div>
+        <button class="btn-buy">🔥 اشحن الآن 💳</button>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openModal('Call of Duty')">
+      <div class="game-card-banner bg-cod">
+        <div class="badge-multi">MULTI</div>
+        🔫
+      </div>
+      <div class="game-card-body">
+        <div class="game-name">Call of Duty</div>
+        <div class="game-desc">CP - كول أوف ديوتي موبايل</div>
+        <div class="game-tags">
+          <span class="tag">CP</span>
+          <span class="tag">Battle Pass</span>
+          <span class="tag">اشتراك</span>
+        </div>
+        <button class="btn-buy">🔥 اشحن الآن 💳</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <h2 class="section-title">⭐ لماذا تختار YASSEN STORE</h2>
+  <p class="section-sub">مزايانا التي تميزنا عن الجميع</p>
+  <div class="accent-line"></div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <div class="feature-title">أرخص الأسعار</div>
+      <div class="feature-desc">أسعار تنافسية لا مثيل لها في السوق</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">تسليم فوري</div>
+      <div class="feature-desc">استلم شحنتك خلال دقائق معدودة</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎮</div>
+      <div class="feature-title">جميع الألعاب</div>
+      <div class="feature-desc">نشحن كل الألعاب الشهيرة في مكان واحد</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">دعم على تليجرام</div>
+      <div class="feature-desc">فريق دعم متاح 24/7 للرد على استفساراتك</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <div class="feature-title">جميع الدول</div>
+      <div class="feature-desc">نخدم عملاءنا من جميع أنحاء العالم العربي</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">معاملات آمنة</div>
+      <div class="feature-desc">ضمان استلام الشحنة أو استرداد أموالك كاملة</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <h2 class="section-title">💬 آراء العملاء</h2>
+  <p class="section-sub">ماذا يقول عملاؤنا عنا</p>
+  <div class="accent-line"></div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">أفضل متجر شحن جربته، الأسعار مذهلة والشحن فوري جداً. أنصح الكل بالتعامل معهم!</div>
+      <div class="review-author">🇸🇦 أحمد الغامدي</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">شحنت UC بابجي بسعر أرخص بكثير من أي مكان ثاني. الخدمة سريعة والتواصل ممتاز.</div>
+      <div class="review-author">🇪🇬 محمد السيد</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">وصلت الجواهر قبل ما أكمل الرسالة! سرعة خرافية وأسعار تنافسية. شكراً YASSEN.</div>
+      <div class="review-author">🇦🇪 خالد الكعبي</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">تعاملت معهم أكثر من مرة ودايماً ما أخيب الظن. خدمة عملاء ممتازة ومهنية.</div>
+      <div class="review-author">🇮🇶 علي حسين</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">YASSEN STORE</div>
+  <div class="footer-desc">متجرك الأول لشحن الألعاب في العالم العربي</div>
+  <button class="footer-tg" onclick="openTelegram()">✈️ تواصل معنا على تليجرام</button>
+  <div class="footer-copy">© 2025 YASSEN STORE - جميع الحقوق محفوظة</div>
+</footer>
+
+<!-- TELEGRAM FLOAT -->
+<button class="tg-float" onclick="openTelegram()" title="تليجرام">✈️</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOverlay(event)">
+  <div class="modal">
+    <div class="modal-icon">🛒</div>
+    <h3>إتمام الشراء</h3>
+    <div class="modal-game" id="modal-game-name"></div>
+    <p>سيتم تحويلك إلى تليجرام للتواصل مع البائع وإتمام عملية الشحن. أخبره باسم اللعبة والكمية المطلوبة.</p>
+    <div class="modal-btns">
+      <button class="btn-tg" onclick="openTelegram()">✈️ انتقل إلى تليجرام الآن</button>
+      <button class="btn-back" onclick="closeModal()">← رجوع</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Countdown Timer
+  let end = new Date();
+  end.setHours(end.getHours() + 23, end.getMinutes() + 59, end.getSeconds() + 52);
+
+  function updateCountdown() {
+    const now = new Date();
+    let diff = Math.max(0, end - now);
+    const h = Math.floor(diff / 3600000); diff %= 3600000;
+    const m = Math.floor(diff / 60000); diff %= 60000;
+    const s = Math.floor(diff / 1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Modal
+  function openModal(gameName) {
+    document.getElementById('modal-game-name').textContent = gameName + ' 🎮';
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeModalOverlay(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  // Telegram
+  function openTelegram() {
+    window.open('https://t.me/Yassen', '_blank');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.game-card, .feature-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease, box-shadow .3s, border-color .3s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
